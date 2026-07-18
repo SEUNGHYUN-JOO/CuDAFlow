@@ -1,4 +1,4 @@
-// Verify cuad on the real fvgpu volume kernel (volKernel -> faceI/J/K -> faceVec).
+// Verify cuad on the real CuDAFLOW volume kernel (volKernel -> faceI/J/K -> faceVec).
 // One hexahedral cell (8 nodes); node coords are the differentiation variables.
 //   forward: tangent vs finite difference
 //   reverse: dot-product identity  <vol_b, J x_d> == <x_b, x_d>   (over all coords)

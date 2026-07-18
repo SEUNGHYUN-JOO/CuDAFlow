@@ -1,7 +1,7 @@
-// Real fvgpu geometry: cell volume from node coordinates (volKernel + faceI/J/K
+// Real CuDAFLOW geometry: cell volume from node coordinates (volKernel + faceI/J/K
 // + faceVec from src/geom.cu & metrics.cuh). Heavy: a grid-stride loop, three
 // levels of __device__ calls, and helpers that WRITE output arrays S[3]/C[3].
-// (volKernel reuses S/C across 6 faces in fvgpu; here each face uses its own
+// (volKernel reuses S/C across 6 faces in CuDAFLOW; here each face uses its own
 // array so no reused-temporary tape is needed — the math is identical.)
 #define NG 3
 

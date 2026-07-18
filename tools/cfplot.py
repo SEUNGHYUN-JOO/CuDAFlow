@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot skin friction Cf vs Re_x from fvgpu .cf output, with reference curves.
+"""Plot skin friction Cf vs Re_x from CuDAFLOW .cf output, with reference curves.
 
   python3 cfplot.py case/plateles.cf [more.cf ...] --save cf.png
   python3 cfplot.py case/plateSK.cf --label "S&K LES"

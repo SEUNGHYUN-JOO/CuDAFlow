@@ -1,4 +1,4 @@
-// Exercises: non-active struct fields (int index members, like fvgpu's B.ncT),
+// Exercises: non-active struct fields (int index members, like CuDAFLOW's B.ncT),
 // and atomicAdd scatter (reverse becomes a gather; parameter adjoints accumulate
 // atomically).
 struct Idx { int base, stride; };

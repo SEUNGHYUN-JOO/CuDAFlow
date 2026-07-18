@@ -1,5 +1,5 @@
 # Kussoy M=7.11 axisymmetric SWBLI (TMR axiswblim7), no-cone 2-block grid.
-# fvgpu axis order after convert_grid.py:  i = streamwise (x, cm),  j = wall-normal (radial),  k = 1-deg wedge (2 planes)
+# CuDAFLOW axis order after convert_grid.py:  i = streamwise (x, cm),  j = wall-normal (radial),  k = 1-deg wedge (2 planes)
 # Block 0 = upstream cylinder  (x: -78.39 .. -6 cm)
 # Block 1 = interaction+flare  (x:  -6    .. 23.49 cm),  flare starts at x=S=0
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fvview — interactive flow-field viewer for fvgpu VTK output.
+"""fvview — interactive flow-field viewer for CuDAFLOW VTK output.
 
 Usage:
   python3 fvview.py case/cyl                # all cyl_*.vtm time steps, interactive GUI
@@ -69,7 +69,7 @@ class Viewer:
         self.fixed_clim = None
 
         self.fig = plt.figure(figsize=(13, 8))
-        self.fig.canvas.manager.set_window_title("fvview — fvgpu flow viewer")
+        self.fig.canvas.manager.set_window_title("fvview — CuDAFLOW flow viewer")
         self.ax = self.fig.add_axes([0.24, 0.16, 0.72, 0.78])
         self.cax = self.fig.add_axes([0.965, 0.16, 0.012, 0.78])
 

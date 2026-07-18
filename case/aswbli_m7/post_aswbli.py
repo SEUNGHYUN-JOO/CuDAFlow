@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Post-process fvgpu wall output for the Kussoy M=7 axisymmetric SWBLI (TMR axiswblim7).
+Post-process CuDAFLOW wall output for the Kussoy M=7 axisymmetric SWBLI (TMR axiswblim7).
 Converts the .cf file (x, Re_x, Cf, Cp, q_wall, Stanton) into wall-pressure and
 heat-flux ratios normalized at S=-6 cm, and compares against experiment + WIND-US SA.
 
   Usage:  python3 post_aswbli.py [aswbli_l1_sa.cf] [aswbli_L1.p3d]
 
-fvgpu nondim:  pinf = 1/gamma, rho_inf = 1, U_inf = Mach (a_inf = 1)
+CuDAFLOW nondim:  pinf = 1/gamma, rho_inf = 1, U_inf = Mach (a_inf = 1)
   Cp = (p - pinf)/(0.5*rho*U^2)  ->  p_wall = pinf + Cp*0.5*Mach^2
   Pw/Pw,ref = p_wall(S) / p_wall(S=-6)   ;   Qw/Qw,ref = q_wall(S)/q_wall(S=-6)
 Surface coordinate S: arc length along the wall (jmin) with S=0 at the flare start (x=0).
@@ -79,7 +79,7 @@ QwR = qw/qref
 # write a normalized comparison table
 out="aswbli_wall_norm.dat"
 with open(out,"w") as f:
-    f.write("# S(cm)  Pw/Pw_-6  Qw/Qw_-6  Cf   (fvgpu %s)\n"%CF)
+    f.write("# S(cm)  Pw/Pw_-6  Qw/Qw_-6  Cf   (CuDAFLOW %s)\n"%CF)
     for i in range(len(S)):
         f.write("%.5e %.5e %.5e %.5e\n"%(S[i],PwR[i],QwR[i],cf[i]))
 print("wrote", out, " stations=",len(S), " Sref pwall=%.4g qref=%.4g"%(pref,qref))
@@ -90,12 +90,12 @@ pw_e=load_dat("pw_exp.dat"); qw_e=load_dat("qw_exp.dat"); sa=load_dat("axiswblim
 try:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig,ax=plt.subplots(1,2,figsize=(12,4.5))
-    ax[0].plot(S,PwR,'-',color='C0',lw=2,label='fvgpu (SA)')
+    ax[0].plot(S,PwR,'-',color='C0',lw=2,label='CuDAFLOW (SA)')
     if sa is not None: ax[0].plot(sa[:,0],sa[:,1],'--',color='C1',label='WIND-US SA')
     if pw_e is not None: ax[0].plot(pw_e[:,0],pw_e[:,1],'ks',ms=4,label='Experiment')
     ax[0].set_xlabel('S (cm)'); ax[0].set_ylabel('$P_w/P_{w,-6}$'); ax[0].set_title('Wall pressure')
     ax[0].set_xlim(-12,15); ax[0].legend(); ax[0].grid(alpha=.3)
-    ax[1].plot(S,QwR,'-',color='C0',lw=2,label='fvgpu (SA)')
+    ax[1].plot(S,QwR,'-',color='C0',lw=2,label='CuDAFLOW (SA)')
     if sa is not None: ax[1].plot(sa[:,0],sa[:,2],'--',color='C1',label='WIND-US SA')
     if qw_e is not None: ax[1].plot(qw_e[:,0],qw_e[:,1],'ks',ms=4,label='Experiment')
     ax[1].set_xlabel('S (cm)'); ax[1].set_ylabel('$Q_w/Q_{w,-6}$'); ax[1].set_title('Wall heat transfer')

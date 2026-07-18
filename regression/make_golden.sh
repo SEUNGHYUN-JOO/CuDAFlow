@@ -6,7 +6,7 @@
 # golden.json.  Re-run only when you intentionally change the reference behavior.
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-WORK=${FVGPU_REG_WORK:-/tmp/fvgpu_reg}
+WORK=${CUDAFLOW_REG_WORK:-/tmp/cudaflow_reg}
 mkdir -p "$WORK"
 [ -x "$ROOT/cudaflow" ] || { echo "build cudaflow first: (cd $ROOT && make ARCH=sm_86)"; exit 1; }
 

@@ -1,4 +1,4 @@
-// Real fvgpu kernel: conservative -> primitive (c2pKernel from src/flux.cu),
+// Real CuDAFLOW kernel: conservative -> primitive (c2pKernel from src/flux.cu),
 // made self-contained for cuad. Struct field indices, a grid-stride loop, a
 // value-returning __device__ helper (th_p), fmaxf, and float math.
 #define NG 3

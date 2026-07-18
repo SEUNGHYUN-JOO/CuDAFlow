@@ -5,7 +5,7 @@
 // unit depth in z, so its volume is the local cross-sectional area slab.
 // DESIGN VARIABLES: the half-thickness θ_i at each station.
 // Objective:  J(θ) = ½ Σ_c (V_c(θ) - V*_c)²   — match a target area dist.
-// Cell volumes and the shape gradient dJ/dθ come from the real fvgpu volume
+// Cell volumes and the shape gradient dJ/dθ come from the real CuDAFLOW volume
 // kernel differentiated by cuad (volKernel / volKernel_b).
 #include <cmath>
 #include <cstdio>

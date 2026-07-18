@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Convert TMR axiswblim7 (Kussoy M=7) PLOT3D grids to fvgpu ASCII multiblock format.
+# Convert TMR axiswblim7 (Kussoy M=7) PLOT3D grids to CuDAFLOW ASCII multiblock format.
 # TMR axis order per block: (I=2 wedge, J=streamwise, K=wall-normal), coords in cm.
-# fvgpu convention (match plate/naca quasi-2D cases): i=streamwise, j=wall-normal, k=wedge(2).
+# CuDAFLOW convention (match plate/naca quasi-2D cases): i=streamwise, j=wall-normal, k=wedge(2).
 # So we transpose (I,J,K)->(i=J, j=K, k=I).  Interface: blk0 imax <-> blk1 imin.
 import numpy as np, sys, os
 

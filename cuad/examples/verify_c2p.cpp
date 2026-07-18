@@ -1,4 +1,4 @@
-// End-to-end verification of cuad on the real fvgpu c2pKernel.
+// End-to-end verification of cuad on the real CuDAFLOW c2pKernel.
 //   forward: tangent vs central finite difference (all 6 outputs)
 //   reverse: dot-product identity  <w_b, J q_d> == <q_b, J^T w_b> == <q_b, q_d>
 #include <cmath>

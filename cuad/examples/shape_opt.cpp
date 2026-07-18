@@ -4,7 +4,7 @@
 // Interior layers ζ_1..ζ_{N-1} are the DESIGN VARIABLES (ends fixed at 0 and L).
 // Objective:  J(ζ) = ½ Σ_c ( V_c(ζ) - V*_c )²   — match a target volume dist.
 //
-// Cell volumes V_c and their sensitivities come from the REAL fvgpu volume
+// Cell volumes V_c and their sensitivities come from the REAL CuDAFLOW volume
 // kernel differentiated by cuad:
 //   V_c        = volKernel(x,y,z)
 //   dJ/dz_node = volKernel_b(x, x_b, y, y_b, z, z_b, vol, vol_b),  seeded with

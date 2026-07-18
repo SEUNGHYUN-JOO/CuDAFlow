@@ -29,14 +29,14 @@ g++ -O2 -std=c++17 -Itest test/verify_reverse.cpp -o test/out/verify_reverse
 test/out/verify_reverse || fail=1
 
 echo
-echo "=== REAL fvgpu kernel (c2pKernel): tangent FD + adjoint dot-test ==="
+echo "=== REAL CuDAFLOW kernel (c2pKernel): tangent FD + adjoint dot-test ==="
 ./cuad    examples/c2p.cu > examples/c2p_d.cuh
 ./cuad -r examples/c2p.cu > examples/c2p_b.cuh
 g++ -O2 -std=c++17 -Itest -Iexamples examples/verify_c2p.cpp -o test/out/verify_c2p
 test/out/verify_c2p || fail=1
 
 echo
-echo "=== HEAVY fvgpu kernel (volKernel->faceI->faceVec): tangent FD + dot-test ==="
+echo "=== HEAVY CuDAFLOW kernel (volKernel->faceI->faceVec): tangent FD + dot-test ==="
 ./cuad    examples/vol.cu > examples/vol_d.cuh
 ./cuad -r examples/vol.cu > examples/vol_b.cuh
 g++ -O2 -std=c++17 -Itest -Iexamples examples/verify_vol.cpp -o test/out/verify_vol

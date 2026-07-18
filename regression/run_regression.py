@@ -17,7 +17,7 @@ the FP32 floor. The ONERA-M6 case also guards the near-wall 2Δ (checkerboard) m
 which directly protects the patched-grid hole-cut skip + AUSM+-up low-Mach flux.
 
 Grids/restarts are referenced from the repo (case/, regression/data/) via @ROOT@;
-run outputs go to $FVGPU_REG_WORK (default /tmp/fvgpu_reg, fast local storage).
+run outputs go to $CUDAFLOW_REG_WORK (default /tmp/cudaflow_reg, fast local storage).
 """
 import os, sys, subprocess, json, argparse, shutil, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,8 +25,8 @@ import metrics as M
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = os.environ.get("FVGPU_REG_WORK", "/tmp/fvgpu_reg")
-FVGPU = os.path.join(ROOT, "cudaflow")
+WORK = os.environ.get("CUDAFLOW_REG_WORK", "/tmp/cudaflow_reg")
+CUDAFLOW = os.path.join(ROOT, "cudaflow")
 GOLDEN = os.path.join(HERE, "golden.json")
 
 # ---- case definitions -------------------------------------------------------
@@ -65,7 +65,7 @@ def run_case(c):
     open(cfgp, "w").write(cfg)
     logp = os.path.join(WORK, c["name"] + ".log")
     with open(logp, "w") as lf:
-        subprocess.run([FVGPU, cfgp], stdout=lf, stderr=subprocess.STDOUT, check=False)
+        subprocess.run([CUDAFLOW, cfgp], stdout=lf, stderr=subprocess.STDOUT, check=False)
     # ---- extract metrics ----
     met = {}
     if c.get("adjoint"):
@@ -128,7 +128,7 @@ def main():
     sel = [c for c in CASES if c["tier"] in tiers]
     golden = json.load(open(GOLDEN)) if os.path.exists(GOLDEN) else {}
     allpass = True; newgold = dict(golden)
-    print(f"\nfvgpu regression  (work={WORK})\n" + "="*64)
+    print(f"\nCuDAFLOW regression  (work={WORK})\n" + "="*64)
     for c in sel:
         met = run_case(c)
         if a.update_golden:

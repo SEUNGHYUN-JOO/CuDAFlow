@@ -60,6 +60,29 @@ A `.cfg` is `key = value` lines (grid, BC, Mach, AoA, scheme, turbulence, adjoin
 Output is base64-binary VTK: volume `*.vts/.vtm` and a wall surface `*_surf.vtp` (Cp + Cf),
 readable in ParaView.
 
+## Validation
+
+| Case | Configuration | Result |
+|---|---|---|
+| Schubauer–Klebanoff flat plate | SA-BCM transition, M = 0.3, LE-refined grid | Skin friction matches the S&K transitional experiment |
+| Axisymmetric Mach-7 SWBLI (Kussoy) | Spalart–Allmaras, Re = 57 000 / cm | Wall pressure / heating within ~1–2% of WIND-US SA |
+| ONERA M6 transonic wing | M = 0.84, α = 3.06°, multiblock, eMLP-VC | λ-shock captured; Cp in line with CFL3D / FUN3D |
+
+Schubauer–Klebanoff transitional flat plate — skin friction (`case/plate_sk_bcm`):
+
+![Schubauer–Klebanoff flat plate skin friction](case/plate_sk_bcm/plate_sk_cf.png)
+
+Kussoy Mach-7 axisymmetric SWBLI, 20° flare — wall pressure and heat transfer (`case/aswbli_m7`):
+
+![Mach-7 SWBLI wall pressure and heating](case/aswbli_m7/aswbli_val.png)
+
+ONERA M6 transonic wing — chordwise Cp at seven span stations (`case/onera_m6`):
+
+![ONERA M6 chordwise Cp](case/onera_m6/m6Lconv_cp_clean.png)
+
+Each figure is regenerated from the case's `.cf`/solution output by the `post_*.py` script in
+that directory.
+
 ## Regression
 
 Short freestream-preservation and restart-and-check solves, plus adjoint checks, compared to
