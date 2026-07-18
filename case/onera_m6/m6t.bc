@@ -1,0 +1,6 @@
+0 imin 0 0 0 0 symmetry
+0 imax 0 0 0 0 symmetry
+0 jmin 0 0 0 0 wall
+0 jmax 0 0 0 0 farfield
+0 kmin 0 0 0 0 match 0 kmax
+0 kmax 0 0 0 0 match 0 kmin

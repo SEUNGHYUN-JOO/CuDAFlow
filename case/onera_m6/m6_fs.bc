@@ -1,0 +1,54 @@
+0 kmin 0 0 0 0 farfield
+0 kmax 0 0 0 0 farfield
+0 imin 0 0 0 0 symmetry
+0 imax 0 0 0 0 match 6 jmax 2 1 1 1
+0 jmin 0 0 0 0 match 1 imin 2 1 1 1
+0 jmax 0 0 0 0 match 3 jmin 1 2 1 1
+1 kmin 0 0 0 0 farfield
+1 kmax 0 0 0 0 farfield
+1 imin 0 0 0 0 match 0 jmin 2 1 1 1
+1 imax 0 0 0 0 match 2 imin 1 2 1 1
+1 jmin 0 0 0 0 symmetry
+1 jmax 0 0 0 0 match 5 imax 2 1 1 1
+2 kmin 0 0 0 0 farfield
+2 kmax 0 0 0 0 farfield
+2 imin 0 0 0 0 match 1 imax 1 2 1 1
+2 imax 0 0 0 0 match 3 jmax 2 1 1 1
+2 jmin 0 0 0 0 symmetry
+2 jmax 0 0 0 0 match 7 imax 2 1 1 1
+3 kmin 0 0 0 0 farfield
+3 kmax 0 0 0 0 farfield
+3 imin 0 0 0 0 symmetry
+3 imax 0 0 0 0 match 8 jmax 2 1 1 1
+3 jmin 0 0 0 0 match 0 jmax 1 2 1 1
+3 jmax 0 0 0 0 match 2 imax 2 1 1 1
+4 kmin 0 0 0 0 farfield
+4 kmax 0 0 0 0 farfield
+4 imin 0 0 0 0 match 6 jmin 2 1 1 1
+4 imax 0 0 0 0 match 7 imin 1 2 1 1
+4 jmin 0 0 0 0 match 5 imin 2 1 1 1
+4 jmax 0 0 0 0 match 8 jmin 1 2 1 1
+5 kmin 0 0 0 0 farfield
+5 kmax 0 0 0 0 farfield
+5 imin 0 0 0 0 match 4 jmin 2 1 1 1
+5 imax 0 0 0 0 match 1 jmax 2 1 1 1
+5 jmin 0 0 0 0 match 6 imin 2 1 1 1
+5 jmax 0 0 0 0 match 7 jmin 1 2 1 1
+6 kmin 0 0 0 0 farfield
+6 kmax 0 0 0 0 farfield
+6 imin 0 0 0 0 match 5 jmin 2 1 1 1
+6 imax 0 0 0 0 match 8 imin 1 2 1 1
+6 jmin 0 0 0 0 match 4 imin 2 1 1 1
+6 jmax 0 0 0 0 match 0 imax 2 1 1 1
+7 kmin 0 0 0 0 farfield
+7 kmax 0 0 0 0 farfield
+7 imin 0 0 0 0 match 4 imax 1 2 1 1
+7 imax 0 0 0 0 match 2 jmax 2 1 1 1
+7 jmin 0 0 0 0 match 5 jmax 1 2 1 1
+7 jmax 0 0 0 0 match 8 imax 2 1 1 1
+8 kmin 0 0 0 0 farfield
+8 kmax 0 0 0 0 farfield
+8 imin 0 0 0 0 match 6 imax 1 2 1 1
+8 imax 0 0 0 0 match 7 jmax 2 1 1 1
+8 jmin 0 0 0 0 match 4 jmax 1 2 1 1
+8 jmax 0 0 0 0 match 3 imax 2 1 1 1

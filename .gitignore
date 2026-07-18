@@ -1,0 +1,17 @@
+# build artifacts
+*.o
+/cudaflow
+cuad/cuad
+cuad/build/
+# run outputs
+*.vtm
+*.vts
+*.vtp
+sol_*
+*_surf.vtp
+design_out.txt
+# python / scratch
+__pycache__/
+*.pyc
+regression/work/
+*.log

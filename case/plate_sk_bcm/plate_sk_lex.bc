@@ -1,0 +1,7 @@
+0 imin 0 0 0 0 velocity_inlet
+0 imax 0 0 0 0 pressure_outlet
+0 jmin 0 0 1 74 slip_wall
+0 jmin 0 0 75 391 wall
+0 jmax 0 0 0 0 pressure_outlet
+0 kmin 0 0 0 0 symmetry
+0 kmax 0 0 0 0 symmetry
