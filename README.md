@@ -6,6 +6,14 @@ with an exact **discrete adjoint** whose residual derivatives are produced by
 gradient-based **shape optimization**, **inverse design**, and **field inversion (FIML)**
 directly from Python.
 
+> **Latest CuAD:** the AD compiler is now developed as a separate repository,
+> **[CuAD](https://github.com/SEUNGHYUN-JOO/CuAD)** (CUDA Automatic Differentiation).
+> The copy in `cuad/` is the version this solver's committed AD sources were generated with
+> and is kept for reproducibility. It has known defects that can silently give wrong
+> derivatives (e.g. `c ? a : b` in reverse mode, a one-sided `if` inside a function, user
+> functions nested in expressions, `copysign`), which are fixed in CuAD. Use CuAD for new work
+> and refer to its repository for documentation and updates.
+
 ## Features
 
 - **Flow solver (GPU, FP32):** structured multiblock, overset/chimera, AUSMPW+ with up to
@@ -17,8 +25,8 @@ directly from Python.
   ∂R/∂wd — is produced by `cuad` AD (not finite difference). The ill-conditioned RANS adjoint
   amplifies any FD term, so exact derivatives are what make the shape gradient usable.
 - **`cuad` — CUDA AD compiler:** Tapenade-style forward (tangent) and reverse (adjoint) mode
-  via Clang LibTooling; handles arrays, structs, cross-call, `atomicAdd`, ternaries and 2-D
-  array access.
+  via Clang LibTooling; handles arrays, structs, cross-call, `atomicAdd` and 2-D array access.
+  The latest version is maintained as [CuAD](https://github.com/SEUNGHYUN-JOO/CuAD).
 - **Optimization front-end (Python):** objectives `cd, cl, cf, cp, qw` and design variables
   (FFD control points or the SA field β), driven by pyOptSparse. Objective and constraints are
   plain Python callables of the CFD functionals.
@@ -123,7 +131,7 @@ order = 3     limiter = none            # scheme currently covered by the cuad e
 
 ```
 src/         GPU solver + discrete adjoint (CUDA/C++) + committed cuad-generated AD sources
-cuad/        CUDA source-to-source AD compiler (Clang LibTooling) + examples/tests
+cuad/        CUDA source-to-source AD compiler (bundled copy; latest: github.com/SEUNGHYUN-JOO/CuAD)
 opt/         Python optimization front-end (fvopt.py) + worked example (optimize_naca.py)
 regression/  regression harness (run_regression.py, metrics, golden, cases)
 case/        example cases: plate_sk_bcm, aswbli_m7, onera_m6 (+ NACA grids)
